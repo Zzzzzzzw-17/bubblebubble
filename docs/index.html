@@ -3,37 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f8f2f7">
+  <meta name="theme-color" content="#fff8e9">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="description" content="A quiet place to save your thoughts as bubbles.">
-  <link rel="apple-touch-icon" href="icon.png">
-  <link rel="icon" href="icon.png">
-  <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="style.css">
+  <link rel="apple-touch-icon" href="cat-icon.png">
+  <link rel="icon" href="cat-icon.png">
+  <link rel="manifest" href="manifest.json?v=2">
+  <link rel="stylesheet" href="style.css?v=2">
   <title>bubblebubble</title>
 </head>
 <body>
   <main class="board">
     <header class="heading">
-      <div class="brand-mark" aria-hidden="true"><i></i><i></i></div>
+      <img class="brand-mark" src="cat-icon.png" alt="">
       <h1>bubblebubble</h1>
       <p class="hint" id="hint" hidden>Drag a bubble onto another to swap them.</p>
     </header>
     <div id="storageNotice" class="notice" role="status" hidden></div>
     <section id="empty" class="empty" hidden>
-      <div class="cluster" aria-hidden="true">
-        <div class="orb small green"></div><div class="orb tiny pink"></div>
-        <div class="orb large purple"><span class="speech-icon"><i></i><i></i><i></i></span></div>
-      </div>
+      <div class="cluster" aria-hidden="true"><span class="doodle-bubble a">♡</span><span class="doodle-bubble b">…</span><img src="cat-mascot.png" alt=""></div>
       <h2>Make your first bubble</h2>
-      <p>Type a quick note or record a thought out loud.</p>
+      <p>Write it, say it, or save your voice.</p>
     </section>
     <section aria-label="Your bubbles" id="grid" class="bubble-grid"></section>
   </main>
   <footer class="capture">
     <div class="capture-inner">
-      <button id="write" class="primary"><span class="pencil-icon" aria-hidden="true">✎</span>Type a thought</button>
-      <button id="record" class="secondary"><span class="mic-icon" aria-hidden="true"></span>Record</button>
+      <button id="write" class="primary"><span class="pencil-icon" aria-hidden="true">✎</span><span>Write</span></button>
+      <button id="dictate" class="secondary dictation-button"><span class="speech-mini" aria-hidden="true">≋</span><span>Voice to text</span></button>
+      <button id="record" class="secondary"><span class="mic-icon" aria-hidden="true"></span><span>Record audio</span></button>
     </div>
   </footer>
   <dialog id="sheet" aria-labelledby="sheetTitle">
@@ -46,6 +44,7 @@
     <div id="sheetError" class="sheet-error" role="alert" hidden></div>
   </dialog>
   <div id="toast" role="status" class="toast" hidden></div>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=2" defer></script>
 </body>
 </html>
+

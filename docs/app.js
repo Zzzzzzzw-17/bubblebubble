@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id);
 const grid=$("grid"), empty=$("empty"), hint=$("hint"), sheet=$("sheet"), body=$("sheetBody"), saveButton=$("save"), closeButton=$("close"), errorBox=$("sheetError");
 const palette=["purple","pink","green","gold","blue"];
-let bubbles=[], db=null, working=false, mode="", capture=null, urls=[], toastTimer, drag=null, ignoreClick=0;
+let bubbles=[], db=null, working=false, mode="", capture=null, activeDictation=null, urls=[], toastTimer, drag=null, ignoreClick=0;
 const dateFormat=new Intl.DateTimeFormat(undefined,{dateStyle:"medium",timeStyle:"short"});
 const duration=n=>Math.floor(n/60)+":"+String(Math.floor(n%60)).padStart(2,"0");
 const element=(tag,cls,text)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(text!==undefined)a.textContent=text;return a;};
@@ -36,8 +36,8 @@ function cancelDrag(e){if(drag&&(!e||drag.pointer===e.pointerId))clearDrag();}
 document.addEventListener("pointerup",e=>{if(drag)endDrag(e);});document.addEventListener("pointercancel",cancelDrag);
 function resetSheet(){for(const a of body.querySelectorAll("audio"))a.pause();for(const url of urls)URL.revokeObjectURL(url);urls=[];body.replaceChildren();clearError();}
 function openSheet(title,kind,closeText,saveText){const alreadyOpen=sheet.open;resetSheet();mode=kind;$("sheetTitle").textContent=title;closeButton.textContent=closeText;saveButton.hidden=!saveText;saveButton.textContent=saveText||"Save";saveButton.disabled=false;saveButton.onclick=null;if(!alreadyOpen)sheet.showModal();}
-function closeSheet(){if(working)return;stopCapture(true);sheet.close();}
-sheet.addEventListener("close",()=>{stopCapture(true);resetSheet();mode="";});
+function closeSheet(){if(working)return;stopCapture(true);stopDictation(true);sheet.close();}
+sheet.addEventListener("close",()=>{stopCapture(true);stopDictation(true);resetSheet();mode="";});
 sheet.addEventListener("cancel",e=>{e.preventDefault();closeSheet();});
 closeButton.addEventListener("click",closeSheet);
 function openWrite(){openSheet("New bubble","write","Cancel","Save");const input=element("textarea","note-input");input.setAttribute("aria-label","What’s on your mind?");input.placeholder="What’s on your mind?";body.append(input);saveButton.disabled=true;input.addEventListener("input",()=>saveButton.disabled=!input.value.trim());saveButton.onclick=async()=>{const thought=input.value.trim();if(!thought||working)return;saveButton.disabled=true;if(await update([makeBubble({text:thought}),...bubbles])){closeSheet();showToast("Bubble saved");}else saveButton.disabled=false;};input.focus();}
@@ -56,6 +56,51 @@ async function beginCapture(){stopCapture(true);saveButton.hidden=true;const c={
   }catch(e){if(c.discard||capture!==c)return;c.stream?.getTracks().forEach(t=>t.stop());renderRecord("Microphone access needed","Allow microphone access for this website in Safari, then try again.",makeButton("secondary","Try again",beginCapture));}}
 function stopCapture(discard){const c=capture;if(!c)return;if(discard){c.discard=true;capture=null;}clearInterval(c.clock);if(c.recorder&&c.recorder.state!=="inactive"){c.stopped=Date.now();try{c.recorder.stop();}catch(e){c.stream?.getTracks().forEach(t=>t.stop());}}if(discard||!c.recorder)c.stream?.getTracks().forEach(t=>t.stop());}
 function openRecord(){openSheet("Voice bubble","record","Discard",null);beginCapture();}
-document.addEventListener("visibilitychange",()=>{if(document.hidden&&capture?.recorder?.state==="recording")stopCapture(false);});
-$("write").addEventListener("click",openWrite);$("record").addEventListener("click",openRecord);
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&capture?.recorder?.state==="recording")stopCapture(false);if(document.hidden&&activeDictation)stopDictation(false);});
+function stopDictation(discard){
+  const session=activeDictation;if(!session)return;
+  if(discard){activeDictation=null;session.cancelled=true;clearTimeout(session.finishTimer);try{session.recognition.abort();}catch(e){}return;}
+  if(session.stopping)return;session.stopping=true;session.status.textContent="Finishing your thought…";session.stop.disabled=true;
+  try{session.recognition.stop();}catch(e){session.finish();}
+  if(activeDictation===session)session.finishTimer=setTimeout(()=>{if(activeDictation===session){session.finish();try{session.recognition.abort();}catch(e){}}},4500);
+}
+function openDictation(){
+  openSheet("Voice to text","dictation","Cancel","Save");
+  const wrap=element("div","dictation-tools"), input=element("textarea","note-input");
+  input.setAttribute("aria-label","Your transcribed thought");input.placeholder="Your words will appear here…";
+  const controls=element("div","dictation-controls"), language=element("label","dictation-language","Language");
+  const picker=element("select","");picker.setAttribute("aria-label","Dictation language");
+  const locale=navigator.language||"en-US";
+  const languages=[["en-US","English (US)"],["en-GB","English (UK)"],["de-DE","Deutsch"],["zh-CN","中文 (普通话)"],["zh-TW","中文 (台灣)"],["es-ES","Español"],["fr-FR","Français"],["it-IT","Italiano"],["ja-JP","日本語"],["ko-KR","한국어"]];
+  if(!languages.some(l=>l[0]===locale))languages.unshift([locale,"Device language ("+locale+")"]);
+  for(const [code,label] of languages){const opt=element("option","",label);opt.value=code;picker.append(opt);}picker.value=locale;
+  language.append(picker);
+  const status=element("p","dictation-status","Tap Start and speak naturally.");status.setAttribute("role","status");status.setAttribute("aria-live","polite");
+  const privacy=element("p","privacy-note","Speech recognition uses your browser or device’s speech service, which may process speech online. Only the text you save is kept on your board.");
+  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  let start,stop;
+  function refresh(){saveButton.disabled=Boolean(activeDictation)||!input.value.trim();}
+  function startListening(){
+    if(!Recognition||activeDictation||mode!=="dictation")return;
+    clearError();let recognition;try{recognition=new Recognition();}catch(e){status.textContent="Dictation is unavailable. Use the microphone on your iPad keyboard instead.";input.focus();return;}
+    const baseline=input.value.trimEnd(), session={recognition,cancelled:false,stopping:false,status,stop,errorText:null,finishTimer:null};
+    const valid=()=>activeDictation===session&&!session.cancelled&&mode==="dictation"&&sheet.open;
+    session.finish=()=>{if(!valid())return;activeDictation=null;clearTimeout(session.finishTimer);input.readOnly=false;picker.disabled=false;start.hidden=false;stop.hidden=true;stop.disabled=false;status.textContent=session.errorText||(input.value.trim()?"Check or edit your words, then tap Save.":"No words were recognised. Try speaking again.");refresh();};
+    activeDictation=session;picker.disabled=true;input.readOnly=true;start.hidden=true;stop.hidden=false;stop.disabled=false;status.textContent="Starting microphone…";refresh();
+    recognition.lang=picker.value;recognition.continuous=true;recognition.interimResults=true;
+    recognition.onstart=()=>{if(valid())status.textContent="Listening… tap Stop when you’re done.";};
+    recognition.onresult=e=>{if(!valid())return;const parts=[];for(let i=0;i<e.results.length;i++){const text=e.results[i][0]?.transcript?.trim();if(text)parts.push(text);}const words=parts.join(" ");input.value=baseline+(baseline&&words?" ":"")+words;};
+    recognition.onerror=e=>{if(!valid())return;const messages={"not-allowed":"Allow microphone and speech recognition in Safari settings, or use the keyboard microphone.","service-not-allowed":"Speech recognition is disabled. Check Siri and Dictation in Settings, or use the keyboard microphone.","network":"The speech service couldn’t connect. Try again or use the keyboard microphone.","no-speech":"No speech was picked up. Try again.","audio-capture":"Couldn’t open the microphone. Check Safari permissions."};session.errorText=messages[e.error]||"Dictation stopped. You can edit the text or retry.";session.finish();try{recognition.abort();}catch(err){}};
+    recognition.onend=()=>session.finish();
+    try{recognition.start();}catch(e){session.errorText="Couldn’t start dictation. Try your iPad keyboard microphone.";session.finish();}
+  }
+  start=makeButton("primary","Start dictation",startListening);
+  stop=makeButton("danger","Stop dictation",()=>stopDictation(false));stop.hidden=true;
+  controls.append(start,stop);wrap.append(language,input,status,controls,privacy);body.append(wrap);
+  if(!Recognition){start.hidden=true;language.hidden=true;privacy.hidden=true;status.textContent="This browser doesn’t support built-in speech recognition. Tap the text box and use your iPad keyboard’s microphone to dictate.";controls.append(makeButton("secondary","Open keyboard",()=>input.focus()));}
+  input.addEventListener("input",refresh);refresh();
+  saveButton.onclick=async()=>{if(activeDictation||working)return;const thought=input.value.trim();if(!thought)return;saveButton.disabled=true;if(await update([makeBubble({text:thought,source:"dictation"}),...bubbles])){closeSheet();showToast("Thought saved");}else refresh();};
+}
+$("write").addEventListener("click",openWrite);$("record").addEventListener("click",openRecord);$("dictate").addEventListener("click",openDictation);
 (async()=>{try{db=await openDB();bubbles=await readBoard();}catch(e){db?.close();db=null;warn("Storage is unavailable. Bubbles will only last until you close this page.");}render();})();
+
