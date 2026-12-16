@@ -4,6 +4,16 @@ const grid=$("grid"), empty=$("empty"), hint=$("hint"), sheet=$("sheet"), body=$
 const palette=["purple","pink","green","gold","blue"];
 let bubbles=[], db=null, working=false, mode="", capture=null, activeDictation=null, urls=[], toastTimer, drag=null, ignoreClick=0;
 const dateFormat=new Intl.DateTimeFormat(undefined,{dateStyle:"medium",timeStyle:"short"});
+const stickerDate=new Intl.DateTimeFormat(undefined,{day:"numeric",month:"short"});
+const olderStickerDate=new Intl.DateTimeFormat(undefined,{day:"numeric",month:"short",year:"2-digit"});
+function dateSticker(created){
+  const date=new Date(created);if(!Number.isFinite(date.getTime()))return null;
+  const label=element("time","bubble-sticker");
+  label.dateTime=date.toISOString();label.title=dateFormat.format(date);label.setAttribute("aria-hidden","true");
+  const paw=element("span","sticker-paw","🐾");
+  label.append(paw,element("span","sticker-date",(date.getFullYear()===new Date().getFullYear()?stickerDate:olderStickerDate).format(date)));
+  return label;
+}
 const duration=n=>Math.floor(n/60)+":"+String(Math.floor(n%60)).padStart(2,"0");
 const element=(tag,cls,text)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(text!==undefined)a.textContent=text;return a;};
 const makeButton=(cls,text,action)=>{const b=element("button",cls,text);b.type="button";b.addEventListener("click",action);return b;};
@@ -20,6 +30,7 @@ function makeBubble(fields){return {id:crypto.randomUUID?.()||Date.now()+"-"+Mat
 function render(){empty.hidden=bubbles.length!==0;hint.hidden=bubbles.length<2;grid.replaceChildren();for(const b of bubbles){const tile=element("button","bubble "+(palette.includes(b.color)?b.color:"purple")+(b.audio?" voice":""));tile.type="button";tile.dataset.id=b.id;
   if(b.audio){tile.append(wave(),element("span","",duration(b.duration)));tile.setAttribute("aria-label","Voice bubble, "+duration(b.duration));}
   else {tile.append(element("span","thought",b.text));tile.setAttribute("aria-label",b.text);}
+  const sticker=dateSticker(b.created);if(sticker){tile.append(sticker);tile.setAttribute("aria-label",(b.audio?"Voice bubble, "+duration(b.duration):b.text)+", created "+sticker.title);}
   tile.addEventListener("click",()=>{if(Date.now()<ignoreClick)return;openDetail(b.id);});
   tile.addEventListener("pointerdown",e=>startDrag(e,tile));tile.addEventListener("pointermove",moveDrag);tile.addEventListener("pointerup",endDrag);tile.addEventListener("pointercancel",cancelDrag);tile.addEventListener("lostpointercapture",cancelDrag);grid.append(tile);
 }}
