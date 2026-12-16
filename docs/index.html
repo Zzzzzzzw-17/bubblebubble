@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f2f7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="description" content="A quiet place to save your thoughts as bubbles.">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="icon" href="icon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <title>bubblebubble</title>
+</head>
+<body>
+  <main class="board">
+    <header class="heading">
+      <div class="brand-mark" aria-hidden="true"><i></i><i></i></div>
+      <h1>bubblebubble</h1>
+      <p class="hint" id="hint" hidden>Drag a bubble onto another to swap them.</p>
+    </header>
+    <div id="storageNotice" class="notice" role="status" hidden></div>
+    <section id="empty" class="empty" hidden>
+      <div class="cluster" aria-hidden="true">
+        <div class="orb small green"></div><div class="orb tiny pink"></div>
+        <div class="orb large purple"><span class="speech-icon"><i></i><i></i><i></i></span></div>
+      </div>
+      <h2>Make your first bubble</h2>
+      <p>Type a quick note or record a thought out loud.</p>
+    </section>
+    <section aria-label="Your bubbles" id="grid" class="bubble-grid"></section>
+  </main>
+  <footer class="capture">
+    <div class="capture-inner">
+      <button id="write" class="primary"><span class="pencil-icon" aria-hidden="true">✎</span>Type a thought</button>
+      <button id="record" class="secondary"><span class="mic-icon" aria-hidden="true"></span>Record</button>
+    </div>
+  </footer>
+  <dialog id="sheet" aria-labelledby="sheetTitle">
+    <div class="sheet-header">
+      <button id="close" class="text-btn">Cancel</button>
+      <h2 id="sheetTitle">New bubble</h2>
+      <button id="save" class="text-btn strong">Save</button>
+    </div>
+    <div id="sheetBody" class="sheet-content"></div>
+    <div id="sheetError" class="sheet-error" role="alert" hidden></div>
+  </dialog>
+  <div id="toast" role="status" class="toast" hidden></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
