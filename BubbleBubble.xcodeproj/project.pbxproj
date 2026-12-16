@@ -1,0 +1,224 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		BABB1E000000000000000011 /* BubbleBubbleApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BABB1E000000000000000001 /* BubbleBubbleApp.swift */; };
+		BABB1E000000000000000012 /* Bubble.swift in Sources */ = {isa = PBXBuildFile; fileRef = BABB1E000000000000000002 /* Bubble.swift */; };
+		BABB1E000000000000000013 /* BoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BABB1E000000000000000003 /* BoardView.swift */; };
+		BABB1E000000000000000014 /* BubbleSheets.swift in Sources */ = {isa = PBXBuildFile; fileRef = BABB1E000000000000000004 /* BubbleSheets.swift */; };
+		BABB1E000000000000000015 /* VoiceAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = BABB1E000000000000000005 /* VoiceAudio.swift */; };
+		BABB1E000000000000000016 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BABB1E000000000000000006 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		BABB1E000000000000000001 /* BubbleBubbleApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BubbleBubbleApp.swift; sourceTree = "<group>"; };
+		BABB1E000000000000000002 /* Bubble.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bubble.swift; sourceTree = "<group>"; };
+		BABB1E000000000000000003 /* BoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardView.swift; sourceTree = "<group>"; };
+		BABB1E000000000000000004 /* BubbleSheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BubbleSheets.swift; sourceTree = "<group>"; };
+		BABB1E000000000000000005 /* VoiceAudio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceAudio.swift; sourceTree = "<group>"; };
+		BABB1E000000000000000006 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		BABB1E000000000000000007 /* BubbleBubble.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BubbleBubble.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		BABB1E000000000000000021 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		BABB1E000000000000000031 = {
+			isa = PBXGroup;
+			children = (
+				BABB1E000000000000000032 /* BubbleBubble */,
+				BABB1E000000000000000033 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		BABB1E000000000000000032 /* BubbleBubble */ = {
+			isa = PBXGroup;
+			children = (
+				BABB1E000000000000000001 /* BubbleBubbleApp.swift */,
+				BABB1E000000000000000002 /* Bubble.swift */,
+				BABB1E000000000000000003 /* BoardView.swift */,
+				BABB1E000000000000000004 /* BubbleSheets.swift */,
+				BABB1E000000000000000005 /* VoiceAudio.swift */,
+				BABB1E000000000000000006 /* Assets.xcassets */,
+			);
+			path = BubbleBubble;
+			sourceTree = "<group>";
+		};
+		BABB1E000000000000000033 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BABB1E000000000000000007 /* BubbleBubble.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		BABB1E000000000000000041 /* BubbleBubble */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BABB1E000000000000000052 /* Build configuration list for PBXNativeTarget "BubbleBubble" */;
+			buildPhases = (
+				BABB1E000000000000000022 /* Sources */,
+				BABB1E000000000000000021 /* Frameworks */,
+				BABB1E000000000000000023 /* Resources */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = BubbleBubble;
+			productName = BubbleBubble;
+			productReference = BABB1E000000000000000007 /* BubbleBubble.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		BABB1E000000000000000042 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {LastSwiftUpdateCheck = 1600; LastUpgradeCheck = 1600; };
+			buildConfigurationList = BABB1E000000000000000051 /* Build configuration list for PBXProject "BubbleBubble" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = BABB1E000000000000000031;
+			productRefGroup = BABB1E000000000000000033 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				BABB1E000000000000000041 /* BubbleBubble */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		BABB1E000000000000000023 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BABB1E000000000000000016 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		BABB1E000000000000000022 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BABB1E000000000000000011 /* BubbleBubbleApp.swift in Sources */,
+				BABB1E000000000000000012 /* Bubble.swift in Sources */,
+				BABB1E000000000000000013 /* BoardView.swift in Sources */,
+				BABB1E000000000000000014 /* BubbleSheets.swift in Sources */,
+				BABB1E000000000000000015 /* VoiceAudio.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		BABB1E000000000000000061 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		BABB1E000000000000000062 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		BABB1E000000000000000063 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = bubblebubble;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "bubblebubble uses the microphone when you record a voice bubble.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zzzzzzzw17.bubblebubble;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		BABB1E000000000000000064 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = bubblebubble;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "bubblebubble uses the microphone when you record a voice bubble.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zzzzzzzw17.bubblebubble;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		BABB1E000000000000000051 /* Build configuration list for PBXProject "BubbleBubble" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BABB1E000000000000000061 /* Debug */,
+				BABB1E000000000000000062 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BABB1E000000000000000052 /* Build configuration list for PBXNativeTarget "BubbleBubble" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BABB1E000000000000000063 /* Debug */,
+				BABB1E000000000000000064 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = BABB1E000000000000000042 /* Project object */;
+}
