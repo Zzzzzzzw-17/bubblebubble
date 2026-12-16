@@ -53,14 +53,52 @@ dialog::backdrop{background:#31261c58;backdrop-filter:blur(3px)}
 @media(max-width:480px){.board{padding-inline:20px}.heading{grid-template-columns:44px 1fr;gap:6px 9px}.brand-mark{width:44px;height:44px}.bubble-grid{gap:20px 14px}.bubble{padding:18px}.capture{padding-inline:12px}.capture-inner{gap:7px}.capture .primary,.capture .secondary{padding:8px 6px;flex-direction:column;gap:4px;min-height:67px;font-size:.88rem;text-align:center}.capture .pencil-icon,.capture .speech-mini{font-size:1.45rem}.capture .mic-icon{margin-bottom:7px}dialog{width:calc(100% - 16px)}.sheet-content{padding:18px}.sheet-header{padding:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-/* A tiny dated washi-tape sticker, attached inside each bubble. */
-.bubble{padding:18px 23px 49px}
+/* Dated tape sticks across the outer rim, leaving the bubble itself for the thought. */
+.bubble{padding:21px 24px 27px;overflow:visible}
 .bubble .thought{-webkit-line-clamp:4}
-.bubble-sticker{position:absolute;left:50%;bottom:11%;max-width:78%;transform:translateX(-50%) rotate(-5deg);display:flex;align-items:center;justify-content:center;gap:4px;padding:3px 8px;white-space:nowrap;line-height:1.15;font:700 .82rem var(--hand);color:#40362e;background:#fff9e8;border:1px solid #756353a8;border-radius:2px 4px 2px 3px;box-shadow:1px 2px 0 #30292330;pointer-events:none}
+.bubble-sticker{position:absolute;left:auto;right:-5%;bottom:6%;z-index:1;max-width:83%;transform:rotate(-8deg);display:flex;align-items:center;justify-content:center;gap:4px;padding:4px 8px;white-space:nowrap;line-height:1.15;font:700 .82rem var(--hand);color:#40362e;background:#fff9e8;border:1px solid #756353a8;border-radius:2px 4px 2px 3px;box-shadow:1px 2px 0 #30292330;pointer-events:none}
 .bubble-sticker::before,.bubble-sticker::after{content:"";position:absolute;top:2px;bottom:2px;width:3px;background:repeating-linear-gradient(45deg,transparent 0 2px,#75635328 2px 3px);pointer-events:none}.bubble-sticker::before{left:0}.bubble-sticker::after{right:0}
 .sticker-paw{font-family:Apple Color Emoji,Segoe UI Emoji,sans-serif;font-size:.7rem;filter:grayscale(1);opacity:.86;line-height:1}
 .sticker-date{min-width:0;overflow:hidden;text-overflow:ellipsis}
-.bubble:nth-child(3n+2) .bubble-sticker{transform:translateX(-50%) rotate(5deg)}
-.bubble:nth-child(3n+3) .bubble-sticker{transform:translateX(-50%) rotate(-2deg)}
-@media(max-width:480px){.bubble{padding:12px 15px 40px}.bubble .thought{-webkit-line-clamp:3}.bubble.voice{gap:5px}.bubble-sticker{bottom:9%;font-size:.77rem;padding:3px 6px;gap:3px}}
-@media(min-width:650px){.bubble{padding:22px 29px 55px}.bubble-sticker{font-size:.85rem}}
+.bubble:nth-child(3n+2) .bubble-sticker{transform:rotate(5deg)}
+.bubble:nth-child(3n+3) .bubble-sticker{transform:rotate(-3deg)}
+
+/* Count-aware responsive board: generous for a few thoughts, progressively denser for a busy board. */
+.bubble-grid{width:100%;margin-inline:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 22px;padding:6px 6px 20px}
+.bubble-grid[data-density="single"]{grid-template-columns:minmax(0,1fr);max-width:370px}
+.bubble-grid[data-density="single"] .bubble{width:min(100%,245px);font-size:1.23rem;padding:35px 34px 40px}
+.bubble-grid[data-density="single"] .bubble .thought{-webkit-line-clamp:6}
+.bubble-grid[data-density="pair"]{max-width:540px}
+.bubble-grid[data-density="pair"] .bubble{width:min(100%,220px);font-size:1.15rem}
+.bubble-grid[data-density="few"]{max-width:760px}
+.bubble-grid[data-density="few"] .bubble{width:min(100%,200px)}
+.bubble-grid[data-density="many"],.bubble-grid[data-density="packed"]{column-gap:20px;row-gap:24px}
+.bubble-grid[data-density="many"] .bubble{width:min(100%,190px);font-size:1.04rem}
+.bubble-grid[data-density="packed"] .bubble{width:min(100%,175px);font-size:1rem}
+.bubble-grid[data-density="packed"] .bubble .thought{-webkit-line-clamp:3}
+@media(max-width:480px){
+  .bubble-grid{gap:24px 16px;padding-inline:3px}
+  .bubble{padding:15px 16px 21px}
+  .bubble .thought{-webkit-line-clamp:3}
+  .bubble.voice{gap:5px}
+  .bubble-sticker{right:-4%;bottom:5%;font-size:.77rem;padding:3px 6px;gap:3px}
+  .bubble-grid[data-density="single"] .bubble{width:min(100%,230px)}
+  .bubble-grid[data-density="pair"] .bubble{font-size:1.02rem}
+}
+@media(min-width:500px){
+  .bubble-grid[data-density="many"],.bubble-grid[data-density="packed"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bubble-grid[data-density="many"] .bubble,.bubble-grid[data-density="packed"] .bubble{padding:16px 15px 23px}
+}
+@media(min-width:650px){
+  .bubble-grid[data-density="few"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bubble-grid[data-density="few"] .bubble{padding:25px 28px 33px}
+  .bubble-sticker{font-size:.85rem}
+}
+@media(min-width:760px){
+  .bubble-grid[data-density="many"],.bubble-grid[data-density="packed"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:1000px){
+  .board{width:min(100%,1120px);max-width:1120px}
+  .bubble-grid[data-density="many"]{max-width:900px}
+  .bubble-grid[data-density="packed"]{grid-template-columns:repeat(5,minmax(0,1fr));max-width:1040px}
+}
